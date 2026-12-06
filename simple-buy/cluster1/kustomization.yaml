@@ -1,0 +1,23 @@
+# cluster1 (asia-south1 / Mumbai): everything except the product service
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: simple-buy
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - postgres-init-configmap.yaml
+  - postgres-pvc.yaml
+  - postgres-statefulset.yaml
+  - redis-statefulset.yaml
+  - rabbitmq-statefulset.yaml
+  - auth-deployment.yaml
+  - product-service.yaml        # Service only, pods live in cluster2
+  - cart-deployment.yaml
+  - order-deployment.yaml
+  - notification-deployment.yaml
+  - frontend-deployment.yaml
+  - ingress.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: simple-buy

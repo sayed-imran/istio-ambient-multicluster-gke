@@ -1,0 +1,21 @@
+# Product runs ONLY in cluster2 (us-east4). This Service has no local endpoints:
+# it exists so that "product.simple-buy" resolves in cluster1, and because it is
+# global, ztunnel sends the traffic to cluster2 through the east-west gateway.
+apiVersion: v1
+kind: Service
+metadata:
+  name: product
+  namespace: simple-buy
+  labels:
+    istio.io/global: "true"   # share this Service across the multi-cluster mesh
+spec:
+  selector:
+    app: product
+  ports:
+    - port: 8082
+      targetPort: 8082
+      name: http
+    - port: 9082
+      targetPort: 9082
+      name: grpc
+  type: ClusterIP

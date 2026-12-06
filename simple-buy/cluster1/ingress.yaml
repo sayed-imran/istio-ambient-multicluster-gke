@@ -1,0 +1,52 @@
+# Ingress for ambient mode: Kubernetes Gateway API instead of the classic
+# istio-ingressgateway + VirtualService (the ambient profile does not install one).
+# Istio provisions a "simple-buy-gateway-istio" Deployment + LoadBalancer Service.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: simple-buy-gateway
+  namespace: simple-buy
+spec:
+  gatewayClassName: istio
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: simple-buy-routes
+  namespace: simple-buy
+spec:
+  parentRefs:
+    - name: simple-buy-gateway
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: /api/auth }
+      backendRefs:
+        - { name: auth, port: 8081 }
+    - matches:
+        - path: { type: PathPrefix, value: /api/products }
+        - path: { type: PathPrefix, value: /api/categories }
+      backendRefs:
+        - { name: product, port: 8082 }      # served from cluster2 (us-east4)
+    - matches:
+        - path: { type: PathPrefix, value: /api/cart }
+      backendRefs:
+        - { name: cart, port: 8083 }
+    - matches:
+        - path: { type: PathPrefix, value: /api/orders }
+      backendRefs:
+        - { name: order, port: 8084 }
+    - matches:
+        - path: { type: PathPrefix, value: /api/notifications }
+      backendRefs:
+        - { name: notification, port: 8085 }
+    - matches:
+        - path: { type: PathPrefix, value: / }
+      backendRefs:
+        - { name: frontend, port: 3000 }

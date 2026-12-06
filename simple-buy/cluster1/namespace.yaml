@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: simple-buy
+  labels:
+    name: simple-buy
+    app: simple-buy
+    istio.io/dataplane-mode: ambient   # ambient mode: ztunnel, no sidecars (replaces istio-injection: enabled)

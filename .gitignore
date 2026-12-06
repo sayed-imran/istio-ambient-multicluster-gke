@@ -1,0 +1,32 @@
+# --- Runtime output of ambient-multicluster.sh / nodes.sh ---
+# Everything under work/ is regenerated on each run: the downloaded Istio
+# release, generated certs (including private CA keys), the dedicated
+# kubeconfig (cluster credentials), gcloud auth cache, rendered Istio /
+# east-west gateway manifests, logs and probe output.
+/work/
+
+# Safety net in case WORK_DIR is pointed elsewhere or files get copied out
+kubeconfig
+*.kubeconfig
+gke_gcloud_auth_plugin_cache
+istio-*/
+*.pem
+*.key
+*.csr
+*.srl
+*.log
+.probe
+
+# --- Local env / overrides ---
+.env
+.env.*
+*.local.yaml
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
